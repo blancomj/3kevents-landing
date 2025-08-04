@@ -1,0 +1,520 @@
+/* Custom Tailwind Configuration */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom CSS Variables */
+:root {
+  --primary: 140 100% 50%;        /* Lime green from logo */
+  --secondary: 330 100% 50%;      /* Magenta/pink from logo */
+  --accent: 180 100% 50%;         /* Teal from logo */
+  --background: 222 84% 5%;       /* Deep blue-black */
+  --card: 220 13% 9%;            /* Slightly lighter than background */
+  --foreground: 210 40% 98%;     /* Near white */
+  --muted-foreground: 215 20.2% 65.1%;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(140 100% 50%), hsl(180 100% 50%));
+  --gradient-secondary: linear-gradient(135deg, hsl(330 100% 50%), hsl(280 100% 50%));
+  --gradient-accent: linear-gradient(135deg, hsl(140 100% 50%), hsl(330 100% 50%), hsl(180 100% 50%));
+  
+  /* Shadows and Effects */
+  --shadow-neon: 0 0 30px hsl(140 100% 50% / 0.3), 0 0 60px hsl(140 100% 50% / 0.1);
+  --shadow-glow: 0 0 20px hsl(330 100% 50% / 0.4);
+  --shadow-elegant: 0 10px 30px -10px hsl(140 100% 50% / 0.2);
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero Section Styles */
+.hero-gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 3s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(20deg); }
+}
+
+.cta-button {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-neon);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.cta-button:hover {
+  box-shadow: var(--shadow-neon), 0 0 40px hsl(140 100% 50% / 0.4);
+  transform: translateY(-2px);
+}
+
+.video-control-btn {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.video-control-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(140, 255, 140, 0.3);
+}
+
+.video-control-btn.mobile-optimized {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 14px;
+}
+
+@media (max-width: 768px) {
+  .video-control-btn.mobile-optimized {
+    min-width: 52px;
+    min-height: 52px;
+    padding: 16px;
+  }
+}
+
+/* Section Titles */
+.section-title {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Video Gallery Styles */
+.video-card {
+  border: 2px solid hsl(140 100% 50% / 0.2);
+  border-radius: 12px;
+  box-shadow: var(--shadow-neon);
+  background: hsl(var(--card));
+}
+
+/* Play Button Large */
+.play-button-large {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 3px solid hsl(140 100% 50%);
+  color: hsl(140 100% 50%);
+  padding: 20px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px hsl(140 100% 50% / 0.3);
+}
+
+.play-button-large:hover {
+  background: hsl(140 100% 50%);
+  color: black;
+  transform: scale(1.1);
+  box-shadow: 0 0 40px hsl(140 100% 50% / 0.5);
+}
+
+@media (max-width: 768px) {
+  .play-button-large {
+    padding: 16px;
+  }
+}
+
+.nav-button {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.nav-button:hover {
+  background: rgba(0, 0, 0, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-button.mobile-nav {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 14px;
+}
+
+@media (max-width: 768px) {
+  .nav-button.mobile-nav {
+    min-width: 52px;
+    min-height: 52px;
+    padding: 16px;
+  }
+}
+
+.thumbnail-card {
+  flex-shrink: 0;
+  width: 160px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: hsl(var(--card));
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .thumbnail-card {
+    width: 192px;
+  }
+}
+
+@media (max-width: 480px) {
+  .thumbnail-card {
+    width: 140px;
+  }
+}
+
+.thumbnail-card:hover {
+  border-color: hsl(140 100% 50% / 0.5);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.thumbnail-card.active {
+  border-color: hsl(140 100% 50%);
+  box-shadow: var(--shadow-neon);
+  transform: scale(1.05);
+}
+
+.thumbnail-card img {
+  transition: transform 0.3s ease;
+}
+
+.thumbnail-card:hover img {
+  transform: scale(1.1);
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Documents Section */
+.document-card {
+  background: hsl(var(--card));
+  border: 2px solid hsl(140 100% 50% / 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.document-card:hover {
+  border-color: hsl(330 100% 50% / 0.5);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.document-button {
+  background: var(--gradient-secondary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.document-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Social Media Cards */
+.social-card {
+  background: hsl(var(--card));
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.social-card:hover {
+  border-color: hsl(140 100% 50% / 0.3);
+  box-shadow: var(--shadow-elegant);
+  transform: translateY(-4px);
+}
+
+.contact-card {
+  background: hsl(var(--card));
+  border: 2px solid hsl(330 100% 50% / 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  border-color: hsl(330 100% 50% / 0.5);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* Form Styles */
+.form-card {
+  background: hsl(var(--card));
+  border: 2px solid hsl(140 100% 50% / 0.2);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: var(--shadow-elegant);
+}
+
+.form-input {
+  background: hsl(220 13% 5%);
+  border: 2px solid hsl(215 20% 20%);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: hsl(140 100% 50%);
+  box-shadow: 0 0 0 3px hsl(140 100% 50% / 0.1);
+}
+
+.form-input::placeholder {
+  color: hsl(215 20% 50%);
+}
+
+.submit-button {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: var(--shadow-neon);
+  border: none;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  box-shadow: var(--shadow-neon), 0 0 40px hsl(140 100% 50% / 0.4);
+  transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Form Enhancements */
+.form-group {
+  position: relative;
+}
+
+.error-message {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+  border-color: hsl(0 100% 50%);
+  box-shadow: 0 0 0 3px hsl(0 100% 50% / 0.1);
+}
+
+.form-input:valid:not(:placeholder-shown) {
+  border-color: hsl(140 100% 50%);
+}
+
+/* Progress Indicators */
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: hsl(140 100% 50%);
+  transform: scale(1.2);
+}
+
+/* Touch Optimizations */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+.touch-pan-x {
+  touch-action: pan-x;
+}
+
+/* Loading States */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cta-button {
+    padding: 16px 32px;
+    font-size: 16px;
+    min-height: 56px;
+  }
+  
+  .form-card {
+    padding: 20px;
+    margin: 16px;
+  }
+  
+  .submit-button {
+    min-height: 56px;
+    font-size: 18px;
+  }
+  
+  /* Improve tap targets */
+  .social-card {
+    min-height: 120px;
+  }
+  
+  .document-button {
+    min-height: 48px;
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-card {
+    padding: 16px;
+    margin: 12px;
+  }
+  
+  .cta-button {
+    padding: 18px 24px;
+    font-size: 16px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.video-control-btn:focus,
+.nav-button:focus,
+.cta-button:focus,
+.submit-button:focus,
+.document-button:focus {
+  outline: 2px solid hsl(140 100% 50%);
+  outline-offset: 2px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: hsl(140 100% 50%);
+  box-shadow: 0 0 0 3px hsl(140 100% 50% / 0.1);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .video-control-btn,
+  .nav-button {
+    border: 2px solid white;
+  }
+  
+  .form-input {
+    border: 2px solid white;
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  /* Already optimized for dark mode */
+}
+
+/* Print styles */
+@media print {
+  .video-control-btn,
+  .nav-button,
+  iframe {
+    display: none;
+  }
+  
+  .hero-gradient,
+  .section-title {
+    color: black !important;
+    background: none !important;
+  }
+}
