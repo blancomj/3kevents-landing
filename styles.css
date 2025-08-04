@@ -1,27 +1,174 @@
 /* Custom Tailwind Configuration */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
 * {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles for better accessibility */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #00ff00;
+  outline-offset: 2px;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #00ff00;
+  color: #000;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .text-gray-400 {
+    color: #ffffff !important;
+  }
+
+  .bg-gray-900 {
+    background-color: #000000 !important;
+  }
+}
+
+/* Parallax Effects */
+.parallax-bg {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.parallax-overlay {
+  pointer-events: none;
+}
+
+.parallax-element {
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+}
+
+.parallax-slow {
+  transform: translateZ(-100px);
+}
+
+.parallax-medium {
+  transform: translateZ(-50px);
+}
+
+.parallax-fast {
+  transform: translateZ(-25px);
+}
+
+/* Smooth parallax scrolling */
+.parallax-container {
+  perspective: 1000px;
+  perspective-origin: center;
+}
+
+/* Parallax sections */
+.parallax-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(0, 255, 0, 0.1) 50%,
+    transparent 70%
+  );
+  transform: translateZ(-200px);
+  will-change: transform;
+}
+
+/* Floating elements animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) translateZ(-100px);
+  }
+  50% {
+    transform: translateY(-20px) translateZ(-100px);
+  }
+}
+
+.parallax-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Parallax text effects */
+.parallax-text {
+  transform: translateZ(50px);
+  will-change: transform;
+}
+
+/* Performance optimizations */
+.parallax-enabled {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Custom CSS Variables */
 :root {
-  --primary: 140 100% 50%;        /* Lime green from logo */
-  --secondary: 330 100% 50%;      /* Magenta/pink from logo */
-  --accent: 180 100% 50%;         /* Teal from logo */
-  --background: 222 84% 5%;       /* Deep blue-black */
-  --card: 220 13% 9%;            /* Slightly lighter than background */
-  --foreground: 210 40% 98%;     /* Near white */
+  --primary: 140 100% 50%; /* Lime green from logo */
+  --secondary: 330 100% 50%; /* Magenta/pink from logo */
+  --accent: 180 100% 50%; /* Teal from logo */
+  --background: 222 84% 5%; /* Deep blue-black */
+  --card: 220 13% 9%; /* Slightly lighter than background */
+  --foreground: 210 40% 98%; /* Near white */
   --muted-foreground: 215 20.2% 65.1%;
-  
+
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, hsl(140 100% 50%), hsl(180 100% 50%));
-  --gradient-secondary: linear-gradient(135deg, hsl(330 100% 50%), hsl(280 100% 50%));
-  --gradient-accent: linear-gradient(135deg, hsl(140 100% 50%), hsl(330 100% 50%), hsl(180 100% 50%));
-  
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(140 100% 50%),
+    hsl(180 100% 50%)
+  );
+  --gradient-secondary: linear-gradient(
+    135deg,
+    hsl(330 100% 50%),
+    hsl(280 100% 50%)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    hsl(140 100% 50%),
+    hsl(330 100% 50%),
+    hsl(180 100% 50%)
+  );
+
   /* Shadows and Effects */
-  --shadow-neon: 0 0 30px hsl(140 100% 50% / 0.3), 0 0 60px hsl(140 100% 50% / 0.1);
+  --shadow-neon: 0 0 30px hsl(140 100% 50% / 0.3),
+    0 0 60px hsl(140 100% 50% / 0.1);
   --shadow-glow: 0 0 20px hsl(330 100% 50% / 0.4);
   --shadow-elegant: 0 10px 30px -10px hsl(140 100% 50% / 0.2);
 }
@@ -46,8 +193,13 @@
 }
 
 @keyframes gradient-shift {
-  0%, 100% { filter: hue-rotate(0deg); }
-  50% { filter: hue-rotate(20deg); }
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(20deg);
+  }
 }
 
 .cta-button {
@@ -419,22 +571,22 @@
     font-size: 16px;
     min-height: 56px;
   }
-  
+
   .form-card {
     padding: 20px;
     margin: 16px;
   }
-  
+
   .submit-button {
     min-height: 56px;
     font-size: 18px;
   }
-  
+
   /* Improve tap targets */
   .social-card {
     min-height: 120px;
   }
-  
+
   .document-button {
     min-height: 48px;
     padding: 14px 20px;
@@ -446,7 +598,7 @@
     padding: 16px;
     margin: 12px;
   }
-  
+
   .cta-button {
     padding: 18px 24px;
     font-size: 16px;
@@ -465,7 +617,7 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  
+
   html {
     scroll-behavior: auto;
   }
@@ -493,7 +645,7 @@ html {
   .nav-button {
     border: 2px solid white;
   }
-  
+
   .form-input {
     border: 2px solid white;
   }
@@ -511,7 +663,7 @@ html {
   iframe {
     display: none;
   }
-  
+
   .hero-gradient,
   .section-title {
     color: black !important;

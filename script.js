@@ -60,6 +60,75 @@ let currentVideoIndex = 0;
 let isVideoPlaying = true;
 let isVideoMuted = true;
 
+// Parallax System
+class ParallaxController {
+    constructor() {
+        this.elements = [];
+        this.scrollY = 0;
+        this.ticking = false;
+        this.init();
+    }
+
+    init() {
+        this.findElements();
+        this.bindEvents();
+        this.updateParallax();
+    }
+
+    findElements() {
+        // Find all parallax elements
+        this.elements = document.querySelectorAll('.parallax-element, .parallax-bg, .parallax-text');
+    }
+
+    bindEvents() {
+        window.addEventListener('scroll', () => {
+            this.scrollY = window.pageYOffset;
+            if (!this.ticking) {
+                requestAnimationFrame(() => {
+                    this.updateParallax();
+                    this.ticking = false;
+                });
+                this.ticking = true;
+            }
+        });
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            this.updateParallax();
+        });
+    }
+
+    updateParallax() {
+        this.elements.forEach(element => {
+            const speed = this.getParallaxSpeed(element);
+            const yPos = -(this.scrollY * speed);
+
+            // Apply transform based on element type
+            if (element.classList.contains('parallax-bg')) {
+                element.style.transform = `translateY(${yPos * 0.5}px) translateZ(0)`;
+            } else if (element.classList.contains('parallax-text')) {
+                element.style.transform = `translateY(${yPos * 0.3}px) translateZ(50px)`;
+            } else {
+                element.style.transform = `translateY(${yPos}px) translateZ(${this.getZDepth(element)}px)`;
+            }
+        });
+    }
+
+    getParallaxSpeed(element) {
+        if (element.classList.contains('parallax-slow')) return 0.2;
+        if (element.classList.contains('parallax-medium')) return 0.4;
+        if (element.classList.contains('parallax-fast')) return 0.6;
+        return 0.3; // Default speed
+    }
+
+    getZDepth(element) {
+        if (element.classList.contains('parallax-slow')) return -100;
+        if (element.classList.contains('parallax-medium')) return -50;
+        if (element.classList.contains('parallax-fast')) return -25;
+        return -50; // Default depth
+    }
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function () {
     initializeLucideIcons();
@@ -72,6 +141,12 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeTouchGestures();
     initializeFormValidation();
     initializeProgressIndicators();
+
+    // Initialize Analytics
+    new Analytics();
+
+    // Initialize Parallax
+    new ParallaxController();
 
     // Test document paths
     testDocumentPaths();
@@ -176,7 +251,7 @@ function generateVideoThumbnails() {
 
     videos.forEach((video, index) => {
         const thumbnailCard = document.createElement('div');
-        thumbnailCard.className = `thumbnail-card ${index === currentVideoIndex ? 'active' : ''}`;
+        thumbnailCard.className = `thumbnail-card ${index === currentVideoIndex ? 'active' : ''} parallax-element parallax-medium`;
         thumbnailCard.onclick = () => updateMainVideo(index);
 
         thumbnailCard.innerHTML = `
@@ -699,43 +774,76 @@ function updateProgressIndicators(activeIndex) {
     });
 }
 
-// Lazy loading functions
+// Advanced Lazy Loading System
+class LazyLoader {
+    constructor() {
+        this.imageObserver = null;
+        this.videoObserver = null;
+        this.init();
+    }
+
+    init() {
+        this.setupImageObserver();
+        this.setupVideoObserver();
+        this.observeElements();
+    }
+
+    setupImageObserver() {
+        this.imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    this.loadImage(entry.target);
+                }
+            });
+        }, {
+            rootMargin: '50px 0px',
+            threshold: 0.1
+        });
+    }
+
+    setupVideoObserver() {
+        this.videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    this.loadVideo(entry.target);
+                }
+            });
+        }, {
+            rootMargin: '100px 0px',
+            threshold: 0.1
+        });
+    }
+
+    loadImage(img) {
+        if (img.dataset.src) {
+            img.src = img.dataset.src;
+            img.classList.add('loaded');
+            this.imageObserver.unobserve(img);
+        }
+    }
+
+    loadVideo(video) {
+        if (video.dataset.src) {
+            video.src = video.dataset.src;
+            video.removeAttribute('data-src');
+            this.videoObserver.unobserve(video);
+        }
+    }
+
+    observeElements() {
+        // Observe images
+        const images = document.querySelectorAll('img[data-src], img[loading="lazy"]');
+        images.forEach(img => this.imageObserver.observe(img));
+
+        // Observe videos
+        const videos = document.querySelectorAll('iframe[data-src]');
+        videos.forEach(video => this.videoObserver.observe(video));
+    }
+}
+
+// Initialize lazy loading
 function initializeLazyLoading() {
-    lazyLoadImages();
-    lazyLoadVideos();
-}
-
-function lazyLoadImages() {
-    const images = document.querySelectorAll('img[loading="lazy"]');
-
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.classList.add('fade-in');
-                imageObserver.unobserve(img);
-            }
-        });
-    });
-
-    images.forEach(img => imageObserver.observe(img));
-}
-
-function lazyLoadVideos() {
-    const videoElements = document.querySelectorAll('iframe[data-src]');
-
-    const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const video = entry.target;
-                video.src = video.getAttribute('data-src');
-                video.removeAttribute('data-src');
-                videoObserver.unobserve(video);
-            }
-        });
-    });
-
-    videoElements.forEach(video => videoObserver.observe(video));
+    new LazyLoader();
 }
 
 // Email App Function
@@ -842,6 +950,122 @@ function openPhoneApp() {
         } else {
             alert('Teléfono: ' + phone);
         }
+    }
+}
+
+// Analytics System
+class Analytics {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.trackPageView();
+        this.trackUserEngagement();
+        this.trackFormInteractions();
+        this.trackDocumentDownloads();
+        this.trackVideoInteractions();
+    }
+
+    trackEvent(eventName, properties = {}) {
+        // Google Analytics 4
+        if (typeof gtag !== 'undefined') {
+            gtag('event', eventName, properties);
+        }
+
+        // Custom tracking
+        console.log('Analytics Event:', eventName, properties);
+
+        // Send to custom endpoint if needed
+        this.sendToCustomEndpoint(eventName, properties);
+    }
+
+    trackPageView() {
+        this.trackEvent('page_view', {
+            page_title: document.title,
+            page_location: window.location.href,
+            page_referrer: document.referrer
+        });
+    }
+
+    trackUserEngagement() {
+        // Track scroll depth
+        let maxScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+            if (scrollPercent > maxScroll) {
+                maxScroll = scrollPercent;
+                if (maxScroll % 25 === 0) { // Track every 25%
+                    this.trackEvent('scroll_depth', { depth: maxScroll });
+                }
+            }
+        });
+
+        // Track time on page
+        let startTime = Date.now();
+        window.addEventListener('beforeunload', () => {
+            const timeOnPage = Math.round((Date.now() - startTime) / 1000);
+            this.trackEvent('time_on_page', { seconds: timeOnPage });
+        });
+    }
+
+    trackFormInteractions() {
+        const form = document.getElementById('contact-form-element');
+        if (form) {
+            // Track form views
+            const formObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        this.trackEvent('form_view');
+                        formObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            formObserver.observe(form);
+
+            // Track form submissions
+            form.addEventListener('submit', (e) => {
+                const formData = new FormData(form);
+                this.trackEvent('form_submit', {
+                    event_type: formData.get('eventType'),
+                    has_email: !!formData.get('email'),
+                    has_phone: !!formData.get('phone')
+                });
+            });
+        }
+    }
+
+    trackDocumentDownloads() {
+        // Track document downloads
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[onclick*="downloadDocument"]')) {
+                const title = e.target.closest('[onclick*="downloadDocument"]').getAttribute('onclick').match(/'([^']+)'/)[1];
+                this.trackEvent('document_download', { document_title: title });
+            }
+        });
+    }
+
+    trackVideoInteractions() {
+        // Track video plays
+        const videoGallery = document.getElementById('video-gallery');
+        if (videoGallery) {
+            videoGallery.addEventListener('click', (e) => {
+                if (e.target.closest('#prev-video, #next-video')) {
+                    this.trackEvent('video_navigation', {
+                        direction: e.target.closest('#prev-video') ? 'previous' : 'next'
+                    });
+                }
+            });
+        }
+    }
+
+    sendToCustomEndpoint(eventName, properties) {
+        // Optional: Send to your own analytics endpoint
+        // fetch('/api/analytics', {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify({ event: eventName, properties, timestamp: Date.now() })
+        // });
     }
 }
 
